@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Four quick cybersecurity challenges, built for the Community STEM Fair.">
+<title>Cybersecurity Simulator | Viewpoint School</title>
+<style>
+:root{--bg:#0a101c;--panel:#121d2b;--panel2:#172437;--line:#30425a;--text:#eef5fa;--muted:#a6b9cc;--green:#5df0ad;--blue:#79d9ff;--gold:#fed47d;--danger:#ffb9b0;--radius:18px;font-family:Arial,Helvetica,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:#000;color:var(--text);line-height:1.5}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button:disabled{cursor:default;opacity:.55}button{border:0}header{border-bottom:1px solid var(--line);background:#0b1320ee}nav{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:18px 30px;gap:12px}.brand{display:flex;gap:12px;align-items:center;font-weight:800;letter-spacing:.06em;background:transparent;color:var(--text);text-align:left;padding:0}.brand-mark{display:grid;place-items:center;background:var(--green);color:#101c25;width:36px;height:36px;border-radius:9px;font:900 19px monospace}.nav-right{display:flex;gap:16px;align-items:center}.progress{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:.87rem;white-space:nowrap}.dots{display:flex;gap:4px}.dot{width:10px;height:10px;border-radius:3px;background:#42556a}.dot.done{background:var(--green)}.ghost,.secondary,.choice,.mini{background:#182639;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:11px 16px}.ghost{background:transparent}.ghost:hover,.secondary:hover,.choice:hover,.mini:hover{background:#22344b;border-color:#6585a5}.primary{background:var(--green);color:#09271c;font-weight:800;padding:13px 20px;border-radius:9px}.primary:hover{background:#9affce}main{max-width:1220px;margin:auto;padding:48px 30px 30px}.hidden,[hidden]{display:none!important}.hero{display:grid;grid-template-columns:1fr .47fr;align-items:end;gap:24px;margin:8px 0 37px}.eyebrow{color:var(--green);font-size:.82rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.55rem,6vw,5rem);line-height:1.02;letter-spacing:-.06em;margin-bottom:17px}h1 span{color:var(--green)}h2{font-size:clamp(1.65rem,3vw,2.45rem);letter-spacing:-.04em;line-height:1.12;margin-bottom:10px}h3{font-size:1.1rem;line-height:1.2;margin-bottom:12px}p{margin-bottom:12px}.lead{font-size:1.15rem;color:var(--muted);max-width:680px}.hero-note{padding:0 0 5px 20px;border-left:2px solid var(--line);color:var(--muted);font-size:.97rem}.hero-note strong{color:var(--text);display:block;margin-bottom:5px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);display:flex;flex-direction:column;min-width:0;transition:transform .17s,border .17s}.card:hover{transform:translateY(-3px);border-color:#69869b}.art{height:177px;display:grid;place-items:center;position:relative;overflow:hidden;background-color:#14283a;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:25px 25px;border-bottom:1px solid var(--line)}.art-lock{background-color:#11372f}.art-investigate{background-color:#343024}.art-terminal{background-color:#142d3f}.mock{width:69%;max-width:235px;background:#0b1521;border:1px solid #7795a6;border-radius:11px;box-shadow:0 10px 26px #0005;transform:rotate(-4deg);font-family:monospace}.bar{background:#213245;display:flex;align-items:center;gap:5px;padding:8px 10px;border-radius:10px 10px 0 0}.bar i{height:6px;width:6px;background:#a2b6c9;border-radius:50%}.mock-inner{padding:13px 16px;color:var(--muted);font-size:.75rem}.mock-inner b{color:var(--green);font-size:.84rem}.mock-input{border:1px solid #496478;border-radius:4px;padding:4px 6px;margin:7px 0;color:var(--text)}.mock-button{text-align:center;background:#315e4f;color:var(--green);border-radius:4px;padding:3px}.case-paper{width:57%;max-width:182px;background:#f5e6c5;color:#403929;border-radius:6px;padding:13px 15px;box-shadow:8px 8px #b89b69,0 15px 30px #0005;transform:rotate(6deg);font-size:.72rem}.case-paper strong{display:block;font-size:.86rem;letter-spacing:.1em;margin-bottom:5px}.paperline{border-bottom:1px solid #b4a27d;padding:5px 0}.paperline.hot{background:#efd19a}.terminal-mock{transform:rotate(3deg)}.terminal-mock .mock-inner{line-height:1.8;padding:10px 12px;color:#bfe4ff}.terminal-mock b{color:var(--blue)}.card-body{padding:22px;display:flex;flex:1;flex-direction:column}.metadata{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.tag{border:1px solid var(--line);padding:3px 9px;border-radius:99px;color:var(--muted);font-size:.8rem}.card h2{font-size:1.65rem;margin-bottom:10px}.card p{color:var(--muted);margin-bottom:22px}.card .primary{margin-top:auto;width:100%}.tag.complete{border-color:#3b926d;color:var(--green)}footer{display:flex;justify-content:space-between;gap:16px;color:var(--muted);border-top:1px solid var(--line);margin:35px 0 0;padding-top:15px;font-size:.85rem}.mission-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:24px}.mission-head p{color:var(--muted);max-width:760px}.mission-head h1{font-size:clamp(2rem,4vw,3.4rem);margin-top:15px;margin-bottom:10px}.back{padding:0;background:transparent;color:var(--blue);font-weight:bold;margin-bottom:5px}.hint-btn{white-space:nowrap}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}.subtle{color:var(--muted);font-size:.94rem}.post{background:var(--panel2);border:1px solid var(--line);padding:14px 16px;margin:10px 0;border-radius:10px}.post p{margin:5px 0 0}.post small{color:var(--muted)}label{display:block;margin:12px 0 6px;font-weight:bold}input{width:100%;padding:12px 14px;border-radius:8px;border:1px solid #4d647f;background:#08111c;color:var(--text)}.form-line{display:flex;gap:10px;align-items:end}.form-line>div{flex:1;min-width:0}.form-line button{white-space:nowrap}.feedback{margin-top:14px;color:var(--muted);min-height:1.4em}.feedback.error{color:var(--danger)}.feedback.success{color:var(--green)}.hint{background:#283423;border:1px solid #69804b;padding:13px 17px;border-radius:10px;margin-bottom:18px;color:#e7f8cf}.hint strong{color:#c2f7a8}.evidence{display:grid;gap:8px}.evidence-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;border:1px solid var(--line);background:#172437;color:var(--text);border-radius:9px;padding:12px 14px;font-weight:bold}.evidence-btn[aria-expanded=true]{border-color:var(--gold);background:#272c33}.evidence-btn span{font-size:.81rem;color:var(--muted);font-weight:normal}.evidence-content{background:#0b1420;border-radius:9px;padding:14px;margin-bottom:6px;color:#d7e4ef;border:1px solid #33495d;overflow-wrap:anywhere;white-space:pre-line;font-family:monospace;font-size:.94rem;line-height:1.6}.choicegroup{display:grid;gap:9px;margin:12px 0 18px}.choice{text-align:left}.choice.selected{border-color:var(--blue);box-shadow:inset 3px 0 var(--blue);background:#23384a}.question{font-weight:bold;margin-bottom:0}.terminal{background:#08111b;border:1px solid #48647d;border-radius:12px;overflow:hidden}.term-top{display:flex;justify-content:space-between;gap:8px;background:#26384a;padding:10px 14px;font-size:.9rem;color:#d6e9ff}.term-output{min-height:235px;height:280px;overflow:auto;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-family:Consolas,Menlo,monospace;font-size:.94rem;color:#c9e6f8}.term-line{display:flex;align-items:center;padding:12px;gap:8px;border-top:1px solid var(--line);background:#0d1824}.prompt{font-family:monospace;color:var(--green);font-weight:800;max-width:44%;overflow-wrap:anywhere}.term-line input{font-family:monospace;border:0;background:transparent;min-width:60px;padding:8px 4px}.term-line button{padding:8px 13px}.reference{display:grid;grid-template-columns:auto 1fr;column-gap:15px;row-gap:12px;margin:16px 0 20px}.reference code{color:var(--blue);font-weight:bold;white-space:nowrap}.reference span{color:var(--muted);font-size:.92rem}.completion{border:1px solid #4ea97c;background:#142f28;border-radius:var(--radius);padding:25px;margin-top:22px}.completion h2{color:var(--green)}.completion p{color:#def3e9}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.all-done{background:#142f28;border:1px solid #4ea97c;padding:17px 20px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}.all-done p{margin:0}.code{font-family:monospace;color:var(--blue)} .mfa-code{letter-spacing:.1em;font-size:1.1rem;font-family:monospace}
+.social-profile{color-scheme:light;background:#eef2f6;color:#17283c;border:1px solid #34475c;border-radius:var(--radius);overflow:hidden}
+.social-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:12px 18px;background:#fff}
+.social-brand{color:#245694;font-size:1.1rem;font-weight:800}
+.social-label,.social-time,.social-identity p{color:#4d6077;font-size:.875rem}
+.social-cover{min-height:112px;display:flex;align-items:center;justify-content:flex-end;padding:14px 18px;background:#1c4175;color:#c5dcf7}
+.social-cover span{font-size:clamp(1.5rem,4vw,2.6rem);line-height:1;font-weight:900;letter-spacing:.09em}
+.social-identity{display:flex;align-items:center;gap:12px;padding:12px 18px 14px;border-bottom:1px solid #d5dde7;background:#fff}
+.social-identity h2{font-size:1.45rem;letter-spacing:-.02em;margin:0}
+.social-identity p{margin:2px 0 0}
+.social-avatar{display:grid;flex:none;place-items:center;width:35px;height:35px;border-radius:50%;background:#d8e8fb;color:#234e83;font-size:.8rem;font-weight:800}
+.social-avatar-large{width:60px;height:60px;border:3px solid #fff;box-shadow:0 0 0 1px #d5dde7;font-size:1.25rem}
+.social-feed{padding:14px 18px 18px}
+.social-feed h3{margin:0 0 10px}
+.social-post{padding:12px 14px;border:1px solid #d5dde7;border-radius:10px;background:#fff}
+.social-post+.social-post{margin-top:8px}
+.social-byline{display:flex;align-items:center;gap:9px;line-height:1.3}
+.social-post p{margin:8px 0 0}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-note{display:none}.cards{gap:12px}.card-body{padding:16px}.card h2{font-size:1.35rem}.art{height:145px}.grid2{grid-template-columns:1fr}main{padding-top:32px}}@media(max-width:600px){nav{padding:12px 16px}.brand{font-size:.76rem;letter-spacing:.02em}.brand-mark{width:31px;height:31px}.nav-right{gap:8px}.progress{font-size:.78rem}.dots{display:none}.ghost{padding:8px 10px;font-size:.8rem}main{padding:26px 16px 20px}.hero{margin:0 0 22px}.cards{grid-template-columns:1fr}.card{display:grid;grid-template-columns:104px 1fr}.art{height:100%;min-height:200px;border-bottom:0;border-right:1px solid var(--line)}.mock{width:90%;transform:none}.mock-inner{padding:8px;font-size:.6rem}.mock-inner b{font-size:.65rem}.mock-input{margin:3px 0}.case-paper{width:75%;padding:6px;font-size:.55rem;box-shadow:4px 4px #b89b69}.case-paper strong{font-size:.58rem}.terminal-mock .mock-inner{padding:7px;font-size:.55rem}.terminal-mock .mock-inner b{font-size:.6rem}.card-body{padding:15px}.card p{font-size:.9rem;margin-bottom:15px}.card h2{font-size:1.5rem}.panel{padding:17px}.mission-head{display:block}.hint-btn{margin-top:5px}.form-line{flex-wrap:wrap}.form-line>div{flex-basis:100%}.form-line button{width:100%}.term-line{flex-wrap:wrap}.term-line input{flex:1}.term-line button{padding:8px}.all-done{display:block}footer{display:block}footer span{display:block;margin-bottom:3px}}
+</style>
+</head>
+<body>
+<header><nav><button class="brand" id="homeButton" aria-label="Return to missions"><span class="brand-mark">&gt;_</span><span>VIEWPOINT / AP Cybersecurity</span></button><div class="nav-right"><div class="progress"><div class="dots" id="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><span id="progress">0 / 4 cleared</span></div><button class="ghost" id="reset">Reset</button></div></nav></header>
+<main>
+<section id="home" class="screen">
+<div class="hero"><div><div class="eyebrow">Community STEM Fair · AP Cybersecurity</div><h1>Cybersecurity <span>Simulator</span></h1><p class="lead">Think like a cybersecurity analyst. Pick a mission, uncover a vulnerability, and see how digital systems are defended.</p></div><div class="hero-note"><strong>No experience needed.</strong>Choose any mission. Everything takes place in a simulated environment.</div></div>
+<div id="allDone" class="all-done" hidden><p><strong>All missions cleared!</strong> You explored authentication, incident response, Linux, and encryption.</p><button class="secondary" id="newPlayer">Next player</button></div>
+<div class="cards">
+<article class="card"><div class="art art-lock" aria-hidden="true"><div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="mock-inner"><b>SECURE LOGIN</b><div class="mock-input">analyst_27</div><div class="mock-input">••••••••</div><div class="mock-button">SIGN IN</div></div></div></div><div class="card-body"><div class="metadata"><span class="tag">2–3 min</span><span class="tag" id="badge0">Beginner</span></div><h2>Hack the Login</h2><p>A fictional account uses a weak password. Investigate clues and discover what makes it vulnerable.</p><button class="primary" data-start="login">Play mission</button></div></article>
+<article class="card"><div class="art art-investigate" aria-hidden="true"><div class="case-paper"><strong>INCIDENT FILE</strong><div class="paperline">09:12 · Email received</div><div class="paperline hot">09:17 · New device</div><div class="paperline">09:19 · File access</div><div class="paperline">Review required</div></div></div><div class="card-body"><div class="metadata"><span class="tag">3–5 min</span><span class="tag" id="badge1">Detective</span></div><h2>Investigate the Breach</h2><p>Something went wrong at a research lab. Examine digital evidence and piece together what happened.</p><button class="primary" data-start="breach">Play mission</button></div></article>
+<article class="card"><div class="art art-terminal" aria-hidden="true"><div class="mock terminal-mock"><div class="bar"><i></i><i></i><i></i></div><div class="mock-inner"><b>analyst:~$</b> ls<br>archive/ notes/<br>reports/ README.txt<br><b>analyst:~$</b> cd _</div></div></div><div class="card-body"><div class="metadata"><span class="tag">3–5 min</span><span class="tag" id="badge2">Hands-on</span></div><h2>Escape the Terminal</h2><p>Use a mini Linux terminal to navigate folders, explore files, and retrieve a missing recovery code.</p><button class="primary" data-start="terminal">Play mission</button></div></article>
+<article class="card">
+<div class="art art-cipher" aria-hidden="true">
+<div class="mock cipher-mock"><div class="bar"><i></i><i></i><i></i></div><div class="mock-inner"><b>CAESAR CIPHER</b><div class="mock-input">A B C D E</div><div class="mock-input">E F G H I</div><div class="mock-button">SHIFT 4</div></div></div>
+</div>
+<div class="card-body"><div class="metadata"><span class="tag">3–5 min</span><span class="tag" id="badge3">Hands-on</span></div><h2>Decode the Message</h2><p>Decode a Caesar cipher, then try modern encryption with AES.</p><button class="primary" data-start="cipher">Play mission</button></div>
+</article>
+</div>
+</section>
+
+<section class="screen" id="login" hidden>
+<div class="mission-head"><div><button class="back" data-home>‹ All missions</button><h1>Hack the Login</h1><p>Find the password to a fictional test account using clues from the owner's public profile.</p></div><button class="secondary hint-btn" data-hint="loginHint" aria-expanded="false">Need a hint?</button></div>
+<div class="hint" id="loginHint" hidden><strong>Hint:</strong> Start with the dog's name, capitalize its first letter, and add the jersey number with no spaces.</div>
+<div class="grid2">
+<section class="social-profile" aria-labelledby="profileName">
+<div class="social-bar"><span class="social-brand">Falcon Feed</span><span class="social-label">Fictional public profile</span></div>
+<div class="social-cover" aria-hidden="true"><span>FALCONS</span></div>
+<div class="social-identity">
+<div class="social-avatar social-avatar-large" aria-hidden="true">JR</div>
+<div><h2 id="profileName">Jordan Rivera</h2><p>@jordan_r</p></div>
+</div>
+<div class="social-feed">
+<h3>Posts</h3>
+<article class="social-post">
+<div class="social-byline"><div class="social-avatar" aria-hidden="true">JR</div><div><strong>Jordan Rivera</strong><div class="social-time">Saturday · Outdoors</div></div></div>
+<p>First hike with my dog Mochi! Best adventure buddy ever.</p>
+</article>
+<article class="social-post">
+<div class="social-byline"><div class="social-avatar" aria-hidden="true">JR</div><div><strong>Jordan Rivera</strong><div class="social-time">Tuesday · Sports</div></div></div>
+<p>New season, same lucky jersey: #27!</p>
+</article>
+<article class="social-post">
+<div class="social-byline"><div class="social-avatar" aria-hidden="true">JR</div><div><strong>Jordan Rivera</strong><div class="social-time">Thursday · School</div></div></div>
+<p>Finally finished my robotics project. Go Falcons!</p>
+</article>
+</div>
+</section>
+<div class="panel"><h3>Simulated account</h3><p class="subtle">Username: <strong>jordan_r</strong></p><div class="post"><strong>A common password recipe</strong><p>Start with a word that means something to you, capitalize the first letter, and tack on a number you’ll remember. It’s easy to remember and easier to guess when those details are public. What might Jordan have used?</p></div>
+<form id="loginForm"><label for="password">Password</label><input type="text" id="password" placeholder="Enter a guess" autocomplete="off" spellcheck="false" required><button class="primary" style="width:100%;margin-top:12px" type="submit">Sign in</button></form><div class="feedback" id="loginFeedback" role="status" aria-live="polite"></div>
+<div id="mfa" hidden><div class="post"><strong>Account unlocked!</strong><p>Now the same account has multifactor authentication enabled. The password still matches, but an approval on Jordan's device is required.</p></div><p class="question">Can you sign in with just the password now?</p><div class="choicegroup" id="mfaChoices"><button class="choice" data-mfa="no">No — another authentication factor is required.</button><button class="choice" data-mfa="yes">Yes — the password is still correct.</button></div><div id="mfaFeedback" role="status" class="feedback"></div></div>
+</div></div>
+<div class="completion" id="loginComplete" hidden><h2>Mission cleared.</h2><p>You discovered how personal details can make a password predictable. A unique, strong password and multifactor authentication work together to protect an account.</p><div class="actions"><button class="primary" data-home>Return to missions</button><button class="secondary" data-start="breach">Next: Investigate the Breach</button></div></div>
+<aside class="panel login-reuse"><h2>Why password reuse puts other accounts at risk</h2><p>If a password is guessed or exposed in a breach, using it on other services can put those accounts at risk too. Trying exposed credentials on other services is called <strong>credential stuffing</strong>. A unique password for every account limits the damage, and multifactor authentication adds another layer of protection.</p></aside>
+</section>
+
+<section class="screen" id="breach" hidden>
+<div class="mission-head"><div><button class="back" data-home>‹ All missions</button><h1>Investigate the Breach</h1><p>A fictional robotics lab reports a suspicious login and an unexpected file download. Review the evidence and identify the likely point of entry.</p></div><button class="secondary hint-btn" data-hint="breachHint" aria-expanded="false">Need a hint?</button></div>
+<div class="hint" id="breachHint" hidden><strong>Hint:</strong> Compare the employee's message with the login and download times. Which event happened first?</div>
+<div class="grid2"><div class="panel"><h3>Evidence board</h3><p class="subtle">Open each item to examine its contents.</p><div class="evidence">
+<button class="evidence-btn" data-evidence="emailEvidence" aria-expanded="false">Email to employee <span>09:12 · Email</span></button><div id="emailEvidence" class="evidence-content" hidden>From: support@view-lab-help.invalid
+To: Casey
+Subject: Urgent: verify your account
+
+Your account will be suspended unless you verify your password immediately using the link in this message.
+
+[Simulated link — not active]</div>
+<button class="evidence-btn" data-evidence="messageEvidence" aria-expanded="false">Employee statement <span>09:15 · Chat</span></button><div id="messageEvidence" class="evidence-content" hidden>Casey: I thought the message was from IT, so I entered my login details. The site then said the page was unavailable.</div>
+<button class="evidence-btn" data-evidence="loginEvidence" aria-expanded="false">Authentication log <span>09:17 · Log</span></button><div id="loginEvidence" class="evidence-content" hidden>09:17  casey  LOGIN SUCCESS
+Device: Unknown
+Location: Unrecognized
+MFA: Not enabled</div>
+<button class="evidence-btn" data-evidence="fileEvidence" aria-expanded="false">File activity <span>09:19 · Log</span></button><div id="fileEvidence" class="evidence-content" hidden>09:19  casey  DOWNLOAD
+File: prototype_specs.pdf
+Session: Unknown device</div>
+<button class="evidence-btn" data-evidence="statusEvidence" aria-expanded="false">System status <span>09:20 · Report</span></button><div id="statusEvidence" class="evidence-content" hidden>Lab network: Online
+Firewall: Active
+Server: No recent outages
+Reported missing devices: None</div>
+</div></div>
+<div class="panel"><h3>Incident report</h3>
+<div class="post"><strong>How analysts piece together a breach</strong><p>Start with a timeline. Compare what people reported with what the system recorded. One clue can suggest what happened, and a second clue can help you check it.</p></div>
+<p class="question">What most likely enabled the attacker to access the account?</p><div class="choicegroup" id="entryChoices"><button class="choice" data-entry="hardware">A missing laptop</button><button class="choice" data-entry="phishing">A phishing email that tricked an employee</button><button class="choice" data-entry="outage">A network outage</button></div>
+<p class="question">What should the security team do first?</p><div class="choicegroup" id="responseChoices"><button class="choice" data-response="ignore">Wait for another suspicious download</button><button class="choice" data-response="delete">Delete all the lab's project files</button><button class="choice" data-response="contain">Contain the compromised account and revoke active sessions</button></div>
+<button class="primary" id="checkBreach">Submit report</button><div class="feedback" id="breachFeedback" role="status"></div></div></div>
+<div class="completion" id="breachComplete" hidden><h2>Case closed.</h2><p>The evidence points to phishing and stolen credentials. The security team should contain the account, preserve evidence, investigate the scope, and restore secure access. The unexpected download is a potential loss of confidentiality.</p><div class="actions"><button class="primary" data-home>Return to missions</button><button class="secondary" data-start="terminal">Next: Escape the Terminal</button></div></div>
+</section>
+
+<section class="screen" id="terminal" hidden>
+<div class="mission-head"><div><button class="back" data-home>‹ All missions</button><h1>Escape the Terminal</h1><p>A recovery code is somewhere in a mock Linux file system. Navigate the folders, read the files, and recover it.</p></div><button class="secondary hint-btn" data-hint="terminalHint" aria-expanded="false">Need a hint?</button></div>
+<div class="hint" id="terminalHint" hidden><strong>Hint:</strong> Try <code>ls</code>, then <code>cat README.txt</code>. The file explains where to search next.</div>
+<div class="grid2" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)" id="terminalLayout"><div class="panel"><div class="terminal"><div class="term-top"><strong>Analyst workstation</strong><span>Simulated Linux</span></div><div class="term-output" id="termOutput" role="log" aria-live="polite"></div><form class="term-line" id="termForm"><span class="prompt" id="prompt">analyst:~$</span><input id="command" aria-label="Terminal command" autocomplete="off" spellcheck="false" placeholder="Type a command" required><button type="submit" class="secondary">Run</button></form></div><form id="codeForm"><div class="form-line"><div><label for="code">Recovery code</label><input id="code" autocomplete="off" spellcheck="false" placeholder="Enter the code you located" required></div><button class="primary" type="submit">Verify code</button></div><div class="feedback" id="codeFeedback" role="status"></div></form></div>
+<div class="panel"><h3>Command reference</h3>
+<div class="post"><strong>How to find a file in a terminal</strong><p>Think of it like a file explorer you control by typing. Check where you are, list what’s in that folder, then open a folder or read a file that looks promising.</p></div>
+<p class="subtle">Commands are case-sensitive. Press Enter to run a command.</p><div class="reference"><code>pwd</code><span>Show your current folder</span><code>ls</code><span>List files and folders</span><code>cd folder</code><span>Enter a folder</span><code>cd ..</code><span>Go back one folder</span><code>cat file</code><span>Read a text file</span><code>help</code><span>View available commands</span></div><button id="clearTerminal" class="secondary">Clear terminal</button></div></div>
+<div class="completion" id="terminalComplete" hidden><h2>Recovery code verified.</h2><p>You navigated a Linux file system and recovered data through the command line. Cybersecurity analysts use these skills to examine systems, locate logs, and investigate incidents.</p><div class="actions"><button class="primary" data-home>Return to missions</button><button class="secondary" data-start="cipher">Next: Decode the Message</button></div></div>
+</section>
+
+<section class="screen" id="cipher" hidden>
+<div class="mission-head"><div><button class="back" data-home>‹ All missions</button><h1>Decode the Message</h1><p>Decrypt a Caesar cipher message and encrypt a reply. Then try a modern shared-key algorithm with AES.</p><a class="aes-link" href="#aesTitle">Jump to the AES workbench</a></div><button class="secondary hint-btn" data-hint="cipherHint" aria-expanded="false">Need a hint?</button></div>
+<div class="hint" id="cipherHint" hidden><strong>Hint:</strong> With shift 4, decrypting moves each letter back four places. The incoming message starts with G, so your answer should start with C.</div>
+<div class="grid2">
+<div class="panel">
+<h2>Message exchange</h2>
+<p>Use the Caesar workbench for both steps. Your shared key is <strong>shift <span id="missionShift"></span></strong>.</p>
+<form id="cipherMissionForm">
+<div class="post cipher-step">
+<h3>1. Read the incoming message</h3>
+<p>Load the ciphertext, choose <strong>Decrypt</strong>, then select <strong>Use result for step 1</strong>.</p>
+<p><code id="incomingCiphertext"></code></p>
+<button class="secondary cipher-load" id="loadCiphertext" type="button">Load incoming message</button>
+<label for="cipherRead">Decrypted message</label>
+<input id="cipherRead" autocomplete="off" spellcheck="false" required>
+</div>
+<div class="post cipher-step">
+<h3>2. Send an encrypted reply</h3>
+<p>Load the reply, choose <strong>Encrypt</strong>, then select <strong>Use result for step 2</strong>.</p>
+<p><code id="outgoingPlaintext"></code></p>
+<button class="secondary cipher-load" id="loadPlaintext" type="button">Load reply</button>
+<label for="cipherReply">Encrypted reply</label>
+<input id="cipherReply" autocomplete="off" spellcheck="false" required>
+</div>
+<button class="primary cipher-check" type="submit">Check messages</button>
+<div class="feedback" id="cipherFeedback" role="status"></div>
+</form>
+</div>
+<div class="panel">
+<h2>Caesar workbench</h2>
+<div class="post"><strong>How a shared key works</strong><p>Encryption turns a readable message (plaintext) into ciphertext. In this cipher, the key tells both people how many letters to shift. With a key of 2, encrypting turns A into C and decrypting turns C back into A. Letters wrap around the alphabet, and spaces stay in place.</p></div>
+<form id="cipherTool">
+<label for="cipherText">Message to transform</label>
+<textarea id="cipherText" rows="3" maxlength="500" spellcheck="false" required></textarea>
+<label for="cipherShift">Shift key (1–25)</label>
+<input id="cipherShift" type="number" min="1" max="25" value="1" required>
+<div class="actions cipher-check"><button type="submit" class="secondary" value="encrypt">Encrypt</button><button type="submit" class="secondary" value="decrypt">Decrypt</button></div>
+<label for="cipherOutput">Result</label>
+<output id="cipherOutput" class="evidence-content cipher-result" for="cipherText cipherShift">Your result will appear here.</output>
+<button id="useCipherResult" class="secondary cipher-load" type="button" hidden></button>
+</form>
+</div>
+</div>
+<div class="completion" id="cipherComplete" hidden><h2>Message exchange complete.</h2><p>You used a shared key to encrypt and decrypt. A Caesar cipher has only 25 possible shifts, so it is easy to break. Modern encryption uses stronger algorithms and much larger keys.</p><div class="actions"><button class="primary" data-home>Return to missions</button></div></div>
+<section class="panel aes-panel" aria-labelledby="aesTitle">
+<h2 id="aesTitle">Try AES encryption</h2>
+<div class="post">
+<strong>From plaintext to Base64</strong>
+<p><strong>Encrypt.</strong> AES-GCM uses a secret key to produce encrypted bytes and an authentication tag. The tag lets the recipient check whether the message was altered. The workbench uses a fresh random value called a <em>nonce</em> for each encryption, so encrypting the same message twice usually gives different results.</p>
+<p><strong>Package.</strong> The workbench puts the nonce, ciphertext, and tag together, then encodes those bytes as Base64 so you can copy them as text. Base64 is an encoding anyone can reverse. The secret key stays in the workbench.</p>
+<p><strong>Decrypt.</strong> The workbench decodes the Base64, then uses the nonce and the same secret key to verify the tag and recover the plaintext.</p>
+</div>
+<p>Encrypt the sample or write your own message. Then clear the plaintext and decrypt the ciphertext to bring it back.</p>
+<form id="aesTool">
+<div class="grid2">
+<div>
+<label for="aesPlaintext">AES plaintext</label>
+<textarea id="aesPlaintext" rows="4" maxlength="500" spellcheck="false">Meet at the library.</textarea>
+<button class="secondary cipher-check" id="aesEncrypt" type="button">Encrypt with AES</button>
+</div>
+<div>
+<label for="aesCiphertext">Encrypted message package (Base64)</label>
+<textarea id="aesCiphertext" rows="4" maxlength="4096" spellcheck="false" placeholder="Encrypted output appears here"></textarea>
+<button class="secondary cipher-check" id="aesDecrypt" type="button">Decrypt with AES</button>
+</div>
+</div>
+<div class="feedback" id="aesFeedback" role="status"></div>
+<p class="subtle">Refreshing or resetting starts a new round with a new key.</p>
+</form>
+</section>
+</section>
+
+<footer><span>Viewpoint School · AP Cybersecurity</span><span>All systems, accounts, and files in this simulator are fictional.</span></footer>
+</main>
+<style>
+@media(max-width:850px){#terminalLayout{grid-template-columns:1fr!important}}
+@media(min-width:601px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.art-cipher{background-color:#312442}
+.cipher-mock{transform:rotate(-3deg)}
+.cipher-mock .mock-inner b,.cipher-mock .mock-button{color:#e0bcff}
+.cipher-mock .mock-button{background:#4a3b61}
+#cipher textarea{display:block;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:#0a1421;color:var(--text);font:inherit;resize:vertical}
+#cipher textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+#cipherShift{max-width:9rem}
+.cipher-result{display:block;min-height:3rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.cipher-check{margin:12px 0}
+.cipher-load{padding:6px 10px;font-size:.875rem}
+.aes-panel{margin-top:18px}
+.aes-link{color:var(--blue)}
+.cipher-step h3{margin:0 0 6px}
+.cipher-step .cipher-load{margin-top:8px}
+.cipher-step label{margin-top:12px}
+.login-reuse{margin-top:18px}
+.login-reuse h2{font-size:1.25rem}
+.login-reuse p{margin-bottom:0}
+#codeForm{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+</style>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const missions=['login','breach','terminal','cipher'];
+const completed=new Set();
+let active='home',entry='',response='',cwd='/home/analyst', history=[],historyIndex=0;
+function show(id){active=id; document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!==id);window.scrollTo(0,0);if(id==='terminal') updatePrompt();}
+function updateProgress(){ $('progress').textContent=completed.size+' / '+missions.length+' cleared';document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('done',completed.has(missions[i])));missions.forEach((m,i)=>{const b=$('badge'+i);b.textContent=completed.has(m)?'Cleared':['Beginner','Detective','Hands-on','Hands-on'][i];b.classList.toggle('complete',completed.has(m))});$('allDone').hidden=completed.size!==missions.length;}
+function finish(m){completed.add(m);updateProgress();const panel=$(m+'Complete');panel.hidden=false;panel.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function feedback(id,txt,type){const el=$(id);el.textContent=txt;el.className='feedback'+(type?' '+type:'');}
+document.querySelectorAll('[data-start]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.start)));
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',()=>show('home')));
+$('homeButton').addEventListener('click',()=>show('home'));
+document.querySelectorAll('[data-hint]').forEach(b=>b.addEventListener('click',()=>{const h=$(b.dataset.hint);h.hidden=!h.hidden;b.setAttribute('aria-expanded',String(!h.hidden));b.textContent=h.hidden?'Need a hint?':'Hide hint';}));
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();if($('password').value.trim()==='Mochi27'){feedback('loginFeedback','Password accepted.','success');$('loginForm').hidden=true;$('mfa').hidden=false;}else feedback('loginFeedback','Not quite. Look for a memorable word and number in Jordan’s posts.','error');});
+document.querySelectorAll('[data-mfa]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.mfa==='no'){feedback('mfaFeedback','Correct. A password alone is not sufficient.','success');document.querySelectorAll('[data-mfa]').forEach(x=>x.disabled=true);finish('login');}else feedback('mfaFeedback','The password is correct, but the second factor is still missing. Try again.','error');}));
+document.querySelectorAll('[data-evidence]').forEach(b=>b.addEventListener('click',()=>{const d=$(b.dataset.evidence);d.hidden=!d.hidden;b.setAttribute('aria-expanded',String(!d.hidden));}));
+function choose(group,b){document.querySelectorAll(group).forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});}
+document.querySelectorAll('[data-entry]').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{entry=b.dataset.entry;choose('[data-entry]',b);});});
+document.querySelectorAll('[data-response]').forEach(b=>{b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{response=b.dataset.response;choose('[data-response]',b);});});
+$('checkBreach').addEventListener('click',()=>{if(!entry||!response){feedback('breachFeedback','Choose an answer for both questions.','error');return;}if(entry==='phishing'&&response==='contain'){feedback('breachFeedback','Report accepted. Both findings are supported.','success');$('checkBreach').disabled=true;document.querySelectorAll('[data-entry],[data-response]').forEach(b=>b.disabled=true);finish('breach');}else if(entry!=='phishing'&&response!=='contain'){feedback('breachFeedback','Revisit the evidence and think about how to prevent further account access.','error');}else if(entry!=='phishing'){feedback('breachFeedback','Your response makes sense. Recheck the email and employee statement to identify the entry point.','error');}else{feedback('breachFeedback','You identified the entry point. Choose the action that prevents additional unauthorized access.','error');}});
+const files={
+'/home/analyst':{type:'dir',children:['archive','notes','reports','README.txt']},
+'/home/analyst/archive':{type:'dir',children:['2025','2026']},
+'/home/analyst/archive/2025':{type:'dir',children:['old.txt']},
+'/home/analyst/archive/2026':{type:'dir',children:['recovery.txt']},
+'/home/analyst/archive/2025/old.txt':{type:'file',text:'Old records. These codes are no longer valid.'},
+'/home/analyst/archive/2026/recovery.txt':{type:'file',text:'SYSTEM RECOVERY RECORD\nStatus: active\nRecovery code: FALCON-618'},
+'/home/analyst/notes':{type:'dir',children:['meeting.txt']},
+'/home/analyst/notes/meeting.txt':{type:'file',text:'Meeting notes: Recovery record was moved to the 2026 incident archive.'},
+'/home/analyst/reports':{type:'dir',children:['status.txt']},
+'/home/analyst/reports/status.txt':{type:'file',text:'All systems stable. Recovery code stored in the archive.'},
+'/home/analyst/README.txt':{type:'file',text:'Welcome, analyst. The recovery code is stored in the archive. Check the 2026 incident folder.'}
+};
+function resolvePath(arg){if(!arg||arg==='~')return '/home/analyst';let path=arg.startsWith('/')?arg:arg.startsWith('~/')?'/home/analyst/'+arg.slice(2):cwd+'/'+arg;const parts=[];path.split('/').forEach(p=>{if(!p||p==='.')return;if(p==='..'){if(parts.length>2)parts.pop();}else parts.push(p)});return '/'+parts.join('/');}
+function termWrite(t){const out=$('termOutput');out.textContent+=(out.textContent?'\n':'')+t;out.scrollTop=out.scrollHeight;}
+function updatePrompt(){$('prompt').textContent='analyst:'+cwd.replace('/home/analyst','~')+'$';}
+function runCommand(raw){let value=raw.trim();if(!value)return;termWrite($('prompt').textContent+' '+value);history.push(value);historyIndex=history.length;const [cmd,...args]=value.split(/\s+/);const arg=args.join(' ');if(cmd==='clear'){$('termOutput').textContent='';return;}if(cmd==='help'){termWrite('pwd   show current directory\nls    list contents\ncd    change directory\ncat   read a file\nclear clear the screen\nhelp  show commands');return;}if(cmd==='pwd'){termWrite(cwd);return;}if(cmd==='ls'){const target=arg?resolvePath(arg):cwd;const node=files[target];if(!node||node.type!=='dir'){termWrite('ls: no such directory');return;}termWrite(node.children.map(n=>n+(files[target+'/'+n].type==='dir'?'/':'')).join('  '));return;}if(cmd==='cd'){const target=resolvePath(arg);if(files[target]?.type==='dir'){cwd=target;updatePrompt();}else termWrite('cd: no such directory');return;}if(cmd==='cat'){if(!arg){termWrite('Usage: cat filename');return;}const node=files[resolvePath(arg)];termWrite(node?.type==='file'?node.text:node?.type==='dir'?'cat: this is a directory':'cat: no such file');return;}termWrite('Command not available in this simulation. Type help.');}
+$('termForm').addEventListener('submit',e=>{e.preventDefault();runCommand($('command').value);$('command').value='';$('command').focus();});
+$('command').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();historyIndex=Math.max(0,Math.min(history.length,historyIndex+(e.key==='ArrowUp'?-1:1)));$('command').value=history[historyIndex]||'';}});
+$('clearTerminal').addEventListener('click',()=>{$('termOutput').textContent='';$('command').focus();});
+$('codeForm').addEventListener('submit',e=>{e.preventDefault();if($('code').value.trim().toUpperCase()==='FALCON-618'){feedback('codeFeedback','Code accepted.','success');finish('terminal');}else feedback('codeFeedback','That code does not match the active recovery record. Keep searching.','error');});
+const missionShift = 4;
+const incomingMessage = 'CHECK THE LOCK';
+const outgoingMessage = 'DOOR SECURE';
+
+function shiftLetters(message, shift) {
+  return message.toUpperCase().replace(/[A-Z]/g, letter => {
+    const position = letter.charCodeAt(0) - 65;
+    return String.fromCharCode(65 + ((position + shift + 26) % 26));
+  });
+}
+
+function normalizeMessage(message) {
+  return message.trim().toUpperCase().replace(/\s+/g, ' ');
+}
+
+$('missionShift').textContent = missionShift;
+$('incomingCiphertext').textContent = shiftLetters(incomingMessage, missionShift);
+$('outgoingPlaintext').textContent = outgoingMessage;
+
+let caesarStep = null;
+
+function loadCaesarMessage(message, step, action, target) {
+  caesarStep = {step, action, target};
+  $('cipherText').value = message;
+  $('cipherShift').value = missionShift;
+  $('cipherOutput').textContent = 'Your result will appear here.';
+  $('useCipherResult').hidden = true;
+  $('cipherTool').querySelector(`button[value="${action}"]`).focus();
+}
+
+$('loadCiphertext').addEventListener('click', () =>
+  loadCaesarMessage($('incomingCiphertext').textContent, 1, 'decrypt', 'cipherRead')
+);
+$('loadPlaintext').addEventListener('click', () =>
+  loadCaesarMessage(outgoingMessage, 2, 'encrypt', 'cipherReply')
+);
+
+$('cipherTool').addEventListener('input', () => {
+  $('useCipherResult').hidden = true;
+  $('cipherOutput').textContent = 'Your result will appear here.';
+});
+
+$('cipherTool').addEventListener('reset', () => {
+  caesarStep = null;
+  $('useCipherResult').hidden = true;
+});
+
+$('cipherTool').addEventListener('submit', event => {
+  event.preventDefault();
+  const shift = $('cipherShift').valueAsNumber;
+  const action = event.submitter?.value ?? caesarStep?.action ?? 'encrypt';
+  const direction = action === 'decrypt' ? -1 : 1;
+  $('cipherOutput').textContent = shiftLetters($('cipherText').value, shift * direction);
+  const useResult = $('useCipherResult');
+  useResult.hidden = action !== caesarStep?.action;
+  if (!useResult.hidden) useResult.textContent = `Use result for step ${caesarStep.step}`;
+});
+
+$('useCipherResult').addEventListener('click', () => {
+  const answer = $(caesarStep.target);
+  answer.value = $('cipherOutput').textContent;
+  feedback('cipherFeedback', '', '');
+  answer.focus();
+});
+
+$('cipherMissionForm').addEventListener('submit', event => {
+  event.preventDefault();
+  const message = normalizeMessage($('cipherRead').value);
+  const reply = normalizeMessage($('cipherReply').value);
+  if (message !== incomingMessage) {
+    feedback('cipherFeedback', 'Check the incoming message. Decrypt it using the shared key.', 'error');
+    return;
+  }
+  if (reply !== shiftLetters(outgoingMessage, missionShift)) {
+    feedback('cipherFeedback', 'You decrypted the message. Now encrypt the reply using the same key.', 'error');
+    return;
+  }
+  feedback('cipherFeedback', 'Both messages are correct.', 'success');
+  finish('cipher');
+});
+
+const aesAlgorithm = 'AES-GCM';
+const nonceLength = 12;
+const tagLength = 16;
+let aesRound = {key: null};
+
+function setAesBusy(busy) {
+  $('aesEncrypt').disabled = busy;
+  $('aesDecrypt').disabled = busy;
+}
+
+async function transformAes(encrypting) {
+  const round = aesRound;
+  const input = $(encrypting ? 'aesPlaintext' : 'aesCiphertext').value;
+  if (!input.trim()) {
+    feedback('aesFeedback', encrypting ? 'Enter a message to encrypt.' : 'Enter ciphertext from this round.', 'error');
+    return;
+  }
+  if (!globalThis.crypto?.subtle) {
+    feedback('aesFeedback', 'AES requires a secure browser context. Open this simulator over HTTPS or localhost.', 'error');
+    return;
+  }
+  if (!encrypting && !round.key) {
+    feedback('aesFeedback', 'Encrypt a message first to start a round with a shared key.', 'error');
+    return;
+  }
+  setAesBusy(true);
+  try {
+    if (encrypting) {
+      round.key ??= crypto.subtle.generateKey({name: aesAlgorithm, length: 128}, false, ['encrypt', 'decrypt']);
+      const key = await round.key;
+      const nonce = crypto.getRandomValues(new Uint8Array(nonceLength));
+      const encrypted = new Uint8Array(await crypto.subtle.encrypt(
+        {name: aesAlgorithm, iv: nonce}, key, new TextEncoder().encode(input)
+      ));
+      if (round !== aesRound) return;
+      const packet = new Uint8Array(nonce.length + encrypted.length);
+      packet.set(nonce);
+      packet.set(encrypted, nonce.length);
+      $('aesCiphertext').value = btoa(String.fromCharCode(...packet));
+      feedback('aesFeedback', 'Encrypted. Clear the plaintext, then decrypt to recover it.', 'success');
+    } else {
+      const packet = Uint8Array.from(atob(input.trim()), character => character.charCodeAt(0));
+      if (packet.length <= nonceLength + tagLength) {
+        feedback('aesFeedback', 'The ciphertext is incomplete. Use the entire encrypted result.', 'error');
+        return;
+      }
+      const nonce = packet.subarray(0, nonceLength);
+      const key = await round.key;
+      const decrypted = await crypto.subtle.decrypt(
+        {name: aesAlgorithm, iv: nonce}, key, packet.subarray(nonceLength)
+      );
+      if (round !== aesRound) return;
+      $('aesPlaintext').value = new TextDecoder().decode(decrypted);
+      feedback('aesFeedback', 'Decrypted. Your original message is back in the plaintext box.', 'success');
+    }
+  } catch {
+    if (round !== aesRound) return;
+    if (encrypting) round.key = null;
+    feedback('aesFeedback', encrypting
+      ? 'Encryption failed. Try encrypting the message again.'
+      : 'The ciphertext could not be verified. Use the full result from this round.', 'error');
+  } finally {
+    if (round === aesRound) setAesBusy(false);
+  }
+}
+
+$('aesEncrypt').addEventListener('click', () => transformAes(true));
+$('aesDecrypt').addEventListener('click', () => transformAes(false));
+function reset(){completed.clear();entry='';response='';cwd='/home/analyst';history=[];historyIndex=0;document.querySelectorAll('form').forEach(f=>f.reset());document.querySelectorAll('.completion,.hint,#breach .evidence-content').forEach(el=>el.hidden=true);document.querySelectorAll('[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'));document.querySelectorAll('[data-hint]').forEach(b=>b.textContent='Need a hint?');document.querySelectorAll('.choice').forEach(b=>{b.classList.remove('selected');if(b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed','false');b.disabled=false;});document.querySelectorAll('.feedback').forEach(d=>{d.textContent='';d.className='feedback';});$('cipherOutput').textContent='Your result will appear here.';aesRound={key:null};setAesBusy(false);$('loginForm').hidden=false;$('mfa').hidden=true;$('checkBreach').disabled=false;$('termOutput').textContent='Training terminal ready.\nType ls to explore your files, or help for commands.';updatePrompt();updateProgress();show('home');}
+$('reset').addEventListener('click',()=>{if(confirm('Reset all missions for the next player?'))reset();});$('newPlayer').addEventListener('click',reset);
+reset();
+</script>
+</body>
+</html>
