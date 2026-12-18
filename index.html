@@ -47,7 +47,7 @@
 </section>
 
 <section class="screen" id="login" hidden>
-<div class="mission-head"><div><button class="back" data-home>‹ All missions</button><h1>Hack the Login</h1><p>Find the password to a fictional test account using clues from the owner's public profile.</p></div><button class="secondary hint-btn" data-hint="loginHint" aria-expanded="false">Need a hint?</button></div>
+<div class="mission-head"><div><button class="back" data-home>‹ All missions</button><h1>Hack the Login</h1><p>Many attacks exploit predictable human habits. We tend to choose passwords we can remember, and those patterns can make them easier to guess.</p><p>Find the password to a fictional test account using clues from the owner's public profile.</p></div><button class="secondary hint-btn" data-hint="loginHint" aria-expanded="false">Need a hint?</button></div>
 <div class="hint" id="loginHint" hidden><strong>Hint:</strong> Start with the dog's name, capitalize its first letter, and add the jersey number with no spaces.</div>
 <div class="grid2">
 <section class="social-profile" aria-labelledby="profileName">
@@ -82,7 +82,7 @@
 </section>
 
 <section class="screen" id="breach" hidden>
-<div class="mission-head"><div><button class="back" data-home>‹ All missions</button><h1>Investigate the Breach</h1><p>Security teams can use AI to flag unusual activity for human review. A fictional robotics lab is investigating a suspicious login and an unexpected file download. Review the evidence, then check what the AI concluded.</p></div><button class="secondary hint-btn" data-hint="breachHint" aria-expanded="false">Need a hint?</button></div>
+<div class="mission-head mission-head-wide"><div><button class="back" data-home>‹ All missions</button><h1>Investigate the Breach</h1></div><p>Security teams can use AI to flag unusual activity for human review. A fictional robotics lab is investigating a suspicious login and an unexpected file download. Review the evidence, then check what the AI concluded.</p><button class="secondary hint-btn" data-hint="breachHint" aria-expanded="false">Need a hint?</button></div>
 <div class="hint" id="breachHint" hidden><strong>Hint:</strong> Compare the employee's message with the login and download times. Which event happened first?</div>
 <div class="grid2 breach-grid"><div class="panel breach-evidence"><h3 id="breachEvidenceTitle" tabindex="-1">Evidence board</h3><p class="subtle">Open each item to examine its contents.</p><div class="evidence">
 <button class="evidence-btn" data-evidence="emailEvidence" aria-expanded="false">Email to employee <span>09:12 · Email</span></button><div id="emailEvidence" class="evidence-content" hidden>From: support@view-lab-help.invalid
@@ -161,7 +161,7 @@ Reported missing devices: None</div>
 </section>
 
 <section class="screen" id="terminal" hidden>
-<div class="mission-head"><div><button class="back" data-home>‹ All missions</button><h1>Escape the Terminal</h1><p>A recovery code is somewhere in a mock Linux file system. Navigate the folders, read the files, and recover it.</p></div><button class="secondary hint-btn" data-hint="terminalHint" aria-expanded="false">Need a hint?</button></div>
+<div class="mission-head mission-head-wide"><div><button class="back" data-home>‹ All missions</button><h1>Escape the Terminal</h1></div><p>Security analysts use the terminal to navigate systems, inspect logs, and find files, even on systems with no graphical interface. Use the mock Linux terminal to find a hidden recovery code.</p><button class="secondary hint-btn" data-hint="terminalHint" aria-expanded="false">Need a hint?</button></div>
 <div class="hint" id="terminalHint" hidden><strong>Hint:</strong> Try <code>ls</code>, then <code>cat README.txt</code>. The file explains where to search next.</div>
 <div class="grid2" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)" id="terminalLayout"><div class="panel"><div class="terminal"><div class="term-top"><strong>Analyst workstation</strong><span>Simulated Linux</span></div><div class="term-output" id="termOutput" role="log" aria-live="polite"></div><form class="term-line" id="termForm"><span class="prompt" id="prompt">analyst:~$</span><input id="command" aria-label="Terminal command" autocomplete="off" spellcheck="false" placeholder="Type a command" required><button type="submit" class="secondary">Run</button></form></div><form id="codeForm"><div class="form-line"><div><label for="code">Recovery code</label><input id="code" autocomplete="off" spellcheck="false" placeholder="Enter the code you located" required></div><button class="primary" type="submit">Verify code</button></div><div class="feedback" id="codeFeedback" role="status"></div></form></div>
 <div class="panel"><h3>Command reference</h3>
@@ -171,7 +171,7 @@ Reported missing devices: None</div>
 </section>
 
 <section class="screen" id="cipher" hidden>
-<div class="mission-head"><div><button class="back" data-home>‹ All missions</button><h1>Decode the Message</h1><p>Decrypt a Caesar cipher message and encrypt a reply. Then try a modern shared-key algorithm with AES.</p><a class="aes-link" href="#aesTitle">Jump to the AES workbench</a></div><button class="secondary hint-btn" data-hint="cipherHint" aria-expanded="false">Need a hint?</button></div>
+<div class="mission-head"><div><button class="back" data-home>‹ All missions</button><h1>Decode the Message</h1><p>Encryption uses a key to turn readable text into ciphertext. Decryption uses the right key to turn it back.</p><p>Decrypt a Caesar cipher message and encrypt a reply. Then try a modern shared-key algorithm with AES.</p><a class="aes-link" href="#aesTitle">Jump to the AES workbench</a> · <a class="aes-link" href="#onPathTitle">Try the on-path demo</a></div><button class="secondary hint-btn" data-hint="cipherHint" aria-expanded="false">Need a hint?</button></div>
 <div class="hint" id="cipherHint" hidden><strong>Hint:</strong> With shift 4, decrypting moves each letter back four places. The incoming message starts with G, so your answer should start with C.</div>
 <div class="grid2">
 <div class="panel">
@@ -217,10 +217,8 @@ Reported missing devices: None</div>
 <section class="panel aes-panel" aria-labelledby="aesTitle">
 <h2 id="aesTitle">Try AES encryption</h2>
 <div class="post">
-<strong>From plaintext to Base64</strong>
-<p><strong>Encrypt.</strong> AES-GCM uses a secret key to produce encrypted bytes and an authentication tag. The tag lets the recipient check whether the message was altered. The workbench uses a fresh random value called a <em>nonce</em> for each encryption, so encrypting the same message twice usually gives different results.</p>
-<p><strong>Package.</strong> The workbench puts the nonce, ciphertext, and tag together, then encodes those bytes as Base64 so you can copy them as text. Base64 is an encoding anyone can reverse. The secret key stays in the workbench.</p>
-<p><strong>Decrypt.</strong> The workbench decodes the Base64, then uses the nonce and the same secret key to verify the tag and recover the plaintext.</p>
+<strong>What AES does</strong>
+<p>AES uses a secret key to scramble a message. The same key lets you read it again. This version also checks whether the encrypted message was changed. Base64 displays the encrypted result as text you can copy.</p>
 </div>
 <p>Encrypt the sample or write your own message. Then clear the plaintext and decrypt the ciphertext to bring it back.</p>
 <form id="aesTool">
@@ -238,6 +236,22 @@ Reported missing devices: None</div>
 </div>
 <div class="feedback" id="aesFeedback" role="status"></div>
 <p class="subtle">Refreshing or resetting starts a new round with a new key.</p>
+</form>
+</section>
+<section class="panel aes-panel" id="onPathDemo" aria-labelledby="onPathTitle">
+<h2 id="onPathTitle">What can someone in the middle see?</h2>
+<p>Imagine an observer between the sender and recipient. Send the same sample message both ways and compare what the observer can read.</p>
+<form id="onPathForm">
+<div class="actions">
+<button class="secondary" id="sendPlain" type="button">Send without encryption</button>
+<button class="secondary" id="sendEncrypted" type="button">Send with encryption</button>
+</div>
+<div id="onPathResult" class="post" hidden>
+<p><strong>Message from Maya to Riley</strong></p>
+<p><strong>Observer sees:</strong> <code id="observedMessage"></code></p>
+<p><strong>Riley reads:</strong> Meet at the library.</p>
+<p id="onPathExplanation" role="status"></p>
+</div>
 </form>
 </section>
 </section>
@@ -259,6 +273,13 @@ Reported missing devices: None</div>
 .cipher-load{padding:6px 10px;font-size:.875rem}
 .aes-panel{margin-top:18px}
 .aes-link{color:var(--blue)}
+.mission-head-wide p{max-width:none}
+@media(min-width:601px){
+  .mission-head-wide{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:0}
+  .mission-head-wide .hint-btn{grid-column:2;grid-row:1}
+  .mission-head-wide p{grid-column:1 / -1}
+}
+#observedMessage{overflow-wrap:anywhere}
 .cipher-step h3{margin:0 0 6px}
 .cipher-step .cipher-load{margin-top:8px}
 .cipher-step label{margin-top:12px}
@@ -514,6 +535,20 @@ async function transformAes(encrypting) {
 
 $('aesEncrypt').addEventListener('click', () => transformAes(true));
 $('aesDecrypt').addEventListener('click', () => transformAes(false));
+
+function showObservedMessage(encrypted) {
+  $('onPathResult').hidden = false;
+  $('observedMessage').textContent = encrypted
+    ? 'Hs1dxf/dkO85pVDdSPoG+D0XSQINY1FD1/JlP/I4BVYnsAtiB+ex24AlXV+ATD12'
+    : 'Meet at the library.';
+  $('onPathExplanation').textContent = encrypted
+    ? 'The observer can see encrypted text but needs the key to read it. Riley has the key.'
+    : 'Without encryption, the observer can read the same message as Riley.';
+}
+
+$('sendPlain').addEventListener('click', () => showObservedMessage(false));
+$('sendEncrypted').addEventListener('click', () => showObservedMessage(true));
+$('onPathForm').addEventListener('reset', () => { $('onPathResult').hidden = true; });
 function reset(){completed.clear();entry='';response='';cwd='/home/analyst';history=[];historyIndex=0;document.querySelectorAll('form').forEach(f=>f.reset());document.querySelectorAll('.completion,.hint,#breach .evidence-content').forEach(el=>el.hidden=true);document.querySelectorAll('[aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','false'));document.querySelectorAll('[data-hint]').forEach(b=>b.textContent='Need a hint?');document.querySelectorAll('.choice').forEach(b=>{b.classList.remove('selected');if(b.hasAttribute('aria-pressed'))b.setAttribute('aria-pressed','false');b.disabled=false;});document.querySelectorAll('.feedback').forEach(d=>{d.textContent='';d.className='feedback';});$('cipherOutput').textContent='Your result will appear here.';aesRound={key:null};setAesBusy(false);$('loginForm').hidden=false;$('mfa').hidden=true;$('checkBreach').disabled=false;$('termOutput').textContent='Training terminal ready.\nType ls to explore your files, or help for commands.';updatePrompt();updateProgress();show('home');}
 $('reset').addEventListener('click',()=>{if(confirm('Reset all missions for the next player?'))reset();});$('newPlayer').addEventListener('click',reset);
 reset();
